@@ -70,6 +70,7 @@
         authenticationTokenConfigFile = "/etc/secrets/gitlab-runner-env";
         dockerPrivileged = true;
         dockerPullPolicy = "if-not-present";
+        requestConcurrency = 100;
       };
     };
   };
