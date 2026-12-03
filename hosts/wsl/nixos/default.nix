@@ -69,7 +69,7 @@
         executor = "docker";
         authenticationTokenConfigFile = "/etc/secrets/gitlab-runner-env";
         dockerPrivileged = true;
-        dockerPullPolicy = "if-not-present";
+        # dockerPullPolicy = "if-not-present";
         requestConcurrency = 100;
       };
     };
@@ -82,6 +82,8 @@
       "mtu" = 1400;
     };
   };
+  # Disable IPV6 as it can intefere with our docker containers
+  networking.enableIPv6 = false;
 
 
   system.stateVersion = "25.05";
